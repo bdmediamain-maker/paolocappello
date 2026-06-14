@@ -11,24 +11,28 @@
  */
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  /* On touch devices skip the overlay entirely — it adds little value and
+     creates failure modes (overlay stuck covering the screen) when the
+     reveal animation is interrupted by browser back/forward or page swap */
+  if (window.matchMedia('(pointer: coarse)').matches) return;
 
   /* Build the overlay element once */
   var overlay = document.createElement('div');
   overlay.className = 'page-transition';
   overlay.innerHTML = '<span class="page-transition-mark">PC</span>';
+  overlay.style.transform = 'translateY(-100%)'; /* start off-screen */
   document.body.appendChild(overlay);
 
   var mark = overlay.querySelector('.page-transition-mark');
 
-  /* Reveal — slide overlay UP off-screen on page load */
+  /* Reveal — ensure overlay is off-screen on page load (safety net) */
   function reveal() {
-    overlay.style.transform = 'translateY(0)';
     overlay.style.transition = 'transform 0.9s cubic-bezier(0.77, 0, 0.175, 1)';
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        overlay.style.transform = 'translateY(-100%)';
-      });
-    });
+    overlay.style.transform  = 'translateY(-100%)';
+    /* Hard fallback: force off-screen after the transition would have ended */
+    setTimeout(function () {
+      overlay.style.transform = 'translateY(-100%)';
+    }, 1200);
   }
 
   function isInternal(href) {

@@ -1,25 +1,8 @@
 [build]
   publish = "."
 
-[[redirects]]
-  from = "/works"
-  to = "/works.html"
-  status = 200
-
-[[redirects]]
-  from = "/about"
-  to = "/about.html"
-  status = 200
-
-[[redirects]]
-  from = "/contact"
-  to = "/contact.html"
-  status = 200
-
-[[redirects]]
-  from = "/project"
-  to = "/project.html"
-  status = 200
+# Netlify already strips .html from URLs automatically (Pretty URLs).
+# Custom rewrites from /works -> /works.html caused a loop with that feature.
 
 [[headers]]
   for = "/*"

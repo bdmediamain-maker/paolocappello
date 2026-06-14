@@ -30,6 +30,19 @@ function initLoader() {
     return;
   }
 
+  /* Skip the heavy 3D loader on touch devices and reduced-motion users.
+     The WebGL scene hangs on low-end mobiles and the page stays black. */
+  var isTouch         = window.matchMedia('(pointer: coarse)').matches;
+  var reducedMotion   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (isTouch || reducedMotion) {
+    loaderEl.style.display = 'none';
+    loaderEl.classList.add('loader-hidden');
+    document.body.classList.remove('loading');
+    document.body.classList.add('loaded');
+    document.dispatchEvent(new CustomEvent('loaderComplete'));
+    return;
+  }
+
   /* ── Renderer ──────────────────────────────────────────── */
   var renderer = new THREE.WebGLRenderer({
     canvas:    canvasEl,

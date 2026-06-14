@@ -14,6 +14,9 @@
   if (!window.Lenis) return;
   if (!window.gsap) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  /* Skip on touch devices — native scroll feels better and Lenis can
+     freeze the page on iOS Safari in some configurations */
+  if (window.matchMedia('(pointer: coarse)').matches) return;
 
   var lenis = new Lenis({
     duration:    1.15,
