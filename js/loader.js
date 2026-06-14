@@ -40,8 +40,8 @@ function initLoader() {
   if (isTouch || reducedMotion) {
     loaderEl.style.display = 'none';
     loaderEl.classList.add('loader-hidden');
-    document.body.classList.remove('loading');
-    document.body.classList.add('loaded');
+    document.body.classList.remove('loading', 'is-loading');
+    document.body.classList.add('loaded', 'is-loaded');
     setTimeout(function () {
       document.dispatchEvent(new CustomEvent('loaderComplete'));
     }, 0);
@@ -220,6 +220,8 @@ function initLoader() {
   // t = 2.4 s — disable, stop renderer, fire event
   tl.add(function () {
     loaderEl.classList.add('loader-hidden');
+    document.body.classList.remove('is-loading');
+    document.body.classList.add('is-loaded');
     stopRenderer();
     document.dispatchEvent(new CustomEvent('loaderComplete'));
   }, 2.4);

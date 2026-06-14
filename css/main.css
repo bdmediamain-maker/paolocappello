@@ -65,10 +65,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Hide body until loader completes */
-body.is-loading {
-  overflow: hidden;
-}
+/*
+  Removed: body.is-loading { overflow: hidden }
+  The #loader element is position:fixed; inset:0; z-index:9999 — it already
+  covers the page visually. Locking body scroll was both unnecessary AND
+  harmful on touch devices (Lenis was masking the lock on desktop; on
+  mobile the JS skips the loader entirely but the body stayed locked because
+  the original code removed the wrong class name ('loading' vs 'is-loading').
+*/
 
 img, video {
   display: block;
@@ -163,17 +167,13 @@ p {
   outline-offset: 4px;
 }
 
-/* ── Page transition wrapper ────────────────────────────── */
-.page-wrapper {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-.page-wrapper.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity var(--transition-slow), transform var(--transition-slow);
-}
+/* ── Page wrapper ──────────────────────────────────────────
+   Previously hidden by default with opacity:0 until JS toggled
+   .is-visible. That created a failure mode where any breakage in
+   the reveal chain left the entire page below the hero invisible.
+   The editorial scenes have their own scroll-driven reveal — they
+   don't need a wrapper-level opacity gate. */
+.page-wrapper { opacity: 1; }
 
 /* ── Navbar ─────────────────────────────────────────────── */
 #navbar {

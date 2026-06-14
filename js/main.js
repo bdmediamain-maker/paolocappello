@@ -65,12 +65,30 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // After loader animation completes, start the hero + home sections
     document.addEventListener('loaderComplete', function () {
+      /* Safety net: ensure the body lock is gone even if the loader path
+         forgot to remove it (older 3D path used the wrong class name) */
+      document.body.classList.remove('is-loading');
+      document.body.classList.add('is-loaded');
       if (typeof heroInit === 'function') heroInit();
       if (typeof worksInit === 'function') worksInit();
       if (typeof aboutInit === 'function') aboutInit();
       revealPage();
       if (typeof animateNavIn === 'function') animateNavIn();
     });
+
+    /* Backstop: if loaderComplete never fires for any reason (WebGL stalls,
+       script error inside the loader), force the page to reveal after 5s.
+       Better to show the site without intro than leave it black. */
+    setTimeout(function () {
+      if (!document.body.classList.contains('is-loaded')) {
+        var loaderEl = document.getElementById('loader');
+        if (loaderEl) {
+          loaderEl.style.display = 'none';
+          loaderEl.classList.add('loader-hidden');
+        }
+        document.dispatchEvent(new CustomEvent('loaderComplete'));
+      }
+    }, 5000);
 
     return; // skip the non-home branch below
   }
@@ -111,6 +129,11 @@ function revealPage() {
 /* ── Page transitions ─────────────────────────────────────── */
 function initPageTransitions() {
   if (!window.gsap) return;
+  /* On touch devices skip the overlay sweep + click interception entirely.
+     The animation can stall mid-navigation, leaving the overlay covering
+     the screen, and the click interceptor competes with the mobile menu's
+     own close handler in unpredictable ways. Use native navigation. */
+  if (window.matchMedia('(pointer: coarse)').matches) return;
 
   /* Find or create the overlay (safe to call multiple times) */
   var overlay = document.querySelector('.page-transition-overlay');
