@@ -31,7 +31,10 @@ function initLoader() {
   }
 
   /* Skip the heavy 3D loader on touch devices and reduced-motion users.
-     The WebGL scene hangs on low-end mobiles and the page stays black. */
+     The WebGL scene hangs on low-end mobiles and the page stays black.
+     IMPORTANT: dispatch loaderComplete on the NEXT tick — main.js registers
+     its listener AFTER calling initLoader(), so a synchronous dispatch
+     here fires before anyone is listening (hero / works never init). */
   var isTouch         = window.matchMedia('(pointer: coarse)').matches;
   var reducedMotion   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (isTouch || reducedMotion) {
@@ -39,7 +42,9 @@ function initLoader() {
     loaderEl.classList.add('loader-hidden');
     document.body.classList.remove('loading');
     document.body.classList.add('loaded');
-    document.dispatchEvent(new CustomEvent('loaderComplete'));
+    setTimeout(function () {
+      document.dispatchEvent(new CustomEvent('loaderComplete'));
+    }, 0);
     return;
   }
 
