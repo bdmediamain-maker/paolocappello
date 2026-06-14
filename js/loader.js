@@ -30,14 +30,16 @@ function initLoader() {
     return;
   }
 
-  /* Skip the heavy 3D loader on touch devices and reduced-motion users.
-     The WebGL scene hangs on low-end mobiles and the page stays black.
+  /* Skip the loader only when the user has asked for reduced motion.
+     For touch devices we still run the loader (WebGL works on iOS/Android)
+     but trimmed down — see the mobile branch below.
+     main.js has a 5s safety timeout that force-reveals the page if the
+     'loaderComplete' event never fires.
      IMPORTANT: dispatch loaderComplete on the NEXT tick — main.js registers
-     its listener AFTER calling initLoader(), so a synchronous dispatch
-     here fires before anyone is listening (hero / works never init). */
-  var isTouch         = window.matchMedia('(pointer: coarse)').matches;
-  var reducedMotion   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (isTouch || reducedMotion) {
+     its listener AFTER calling initLoader(). */
+  var isTouch       = window.matchMedia('(pointer: coarse)').matches;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
     loaderEl.style.display = 'none';
     loaderEl.classList.add('loader-hidden');
     document.body.classList.remove('loading', 'is-loading');
@@ -54,7 +56,8 @@ function initLoader() {
     antialias: true,
     alpha:     true,   // transparent background — CSS #0A0A0A shows through
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  /* Cap pixel ratio: 2 on desktop, 1 on mobile to keep the GPU work light */
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isTouch ? 1 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setClearColor(0x000000, 0); // fully transparent clear
 
@@ -120,8 +123,8 @@ function initLoader() {
   group.add(ringC);
 
   /* ── Particle system ───────────────────────────────────── */
-  // 200 points scattered in a spherical shell around the central geometry
-  var PARTICLE_COUNT = 200;
+  // 200 points on desktop / 80 on mobile, scattered in a spherical shell
+  var PARTICLE_COUNT = isTouch ? 80 : 200;
   var positions      = new Float32Array(PARTICLE_COUNT * 3);
 
   for (var i = 0; i < PARTICLE_COUNT; i++) {
