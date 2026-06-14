@@ -1,0 +1,522 @@
+/* ============================================================
+   ABOUT.CSS — About teaser (index.html) + full about page
+   Paolo Cappello Portfolio
+   ============================================================ */
+
+/* ════════════════════════════════════════════════════════════
+   ABOUT TEASER — index.html
+   ════════════════════════════════════════════════════════════ */
+
+#about-teaser {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+  overflow: hidden;
+}
+
+/* ── Image half ──────────────────────────────────────────── */
+.about-teaser-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-teaser-img-inner {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* Placeholder until real photo lands */
+  background-color: #1a1a1a;
+  background-image: linear-gradient(135deg, #1a1a1a 0%, #2a2520 100%);
+  transform: scale(1.05);
+  transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+#about-teaser:hover .about-teaser-img-inner {
+  transform: scale(1);
+}
+
+/* ── Content half ────────────────────────────────────────── */
+.about-teaser-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8% 10%;
+  background: var(--color-bg-alt);
+}
+
+.about-teaser-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--color-text);
+  margin: 1.5rem 0 2rem;
+}
+
+.about-teaser-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  margin-bottom: 3rem;
+  max-width: 42ch;
+}
+
+.about-teaser-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-accent);
+  padding-bottom: 0.5rem;
+  align-self: flex-start;
+  transition: color 0.3s ease;
+}
+
+.about-teaser-link svg {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.about-teaser-link:hover {
+  color: var(--color-accent);
+}
+
+.about-teaser-link:hover svg {
+  transform: translateX(5px);
+}
+
+/* ════════════════════════════════════════════════════════════
+   ABOUT PAGE — about.html
+   ════════════════════════════════════════════════════════════ */
+
+#about-page {
+  padding-top: 0; /* hero fills the top; nav is fixed */
+}
+
+/* ── Hero ────────────────────────────────────────────────── */
+.about-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.about-hero-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero-img-inner {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-color: #1a1a1a;
+  background-image: linear-gradient(160deg, #1a1a1a 0%, #2a2520 100%);
+}
+
+.about-hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8% 10%;
+  padding-top: calc(var(--nav-height) + 4rem);
+  background: var(--color-bg);
+}
+
+.about-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.about-hero-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-top: 1.5rem;
+}
+
+/* ── Bio ─────────────────────────────────────────────────── */
+.about-bio {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 6rem;
+  padding: 10vh 8%;
+  border-top: 1px solid rgba(245, 242, 238, 0.08);
+}
+
+.about-bio-left {
+  padding-top: 0.4rem;
+}
+
+.about-bio-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+}
+
+.about-bio-right {
+  max-width: 65ch;
+}
+
+.about-bio-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 300;
+  color: var(--color-text);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.about-bio-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Awards ──────────────────────────────────────────────── */
+.about-awards {
+  padding: 10vh 8%;
+  border-top: 1px solid rgba(245, 242, 238, 0.08);
+}
+
+.about-awards-header {
+  margin-bottom: 5rem;
+}
+
+.about-awards-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 300;
+  color: var(--color-text);
+  line-height: 1;
+  margin-top: 1rem;
+}
+
+.award-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 1rem;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  border-bottom: 1px solid rgba(245, 242, 238, 0.06);
+  transition: background 0.3s ease;
+}
+
+.award-item:first-child {
+  border-top: 1px solid rgba(245, 242, 238, 0.06);
+}
+
+.award-item:hover {
+  background: rgba(200, 169, 110, 0.03);
+}
+
+.award-year {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  font-feature-settings: 'tnum';
+}
+
+.award-content {
+  /* natural flow */
+}
+
+.award-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--color-text);
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+}
+
+.award-project {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.award-tag {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* ── Press ───────────────────────────────────────────────── */
+.about-press {
+  padding: 10vh 8%;
+  border-top: 1px solid rgba(245, 242, 238, 0.08);
+}
+
+.about-press-header {
+  margin-bottom: 4rem;
+}
+
+.about-press-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 300;
+  color: var(--color-text);
+  line-height: 1;
+  margin-top: 1rem;
+}
+
+/* ── Press logos strip ───────────────────────────────────── */
+.press-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem 5rem;
+  align-items: center;
+  margin: 4rem 0 6rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(245, 242, 238, 0.06);
+}
+
+.press-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+  cursor: default;
+}
+
+.press-logo-text:hover {
+  color: var(--color-text);
+}
+
+/* ── Press quotes ────────────────────────────────────────── */
+.press-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+.press-quote-item {
+  padding: 2.5rem;
+  border: 1px solid rgba(245, 242, 238, 0.08);
+  transition: border-color 0.3s ease;
+}
+
+.press-quote-item:hover {
+  border-color: rgba(200, 169, 110, 0.3);
+}
+
+.press-quote-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.press-quote-source {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* ── Exhibitions ─────────────────────────────────────────── */
+.about-exhibitions {
+  padding: 8vh 8%;
+  border-top: 1px solid rgba(245, 242, 238, 0.08);
+  text-align: center;
+}
+
+.exhibitions-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  margin-top: 2rem;
+}
+
+.exhibition-item {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 300;
+  color: var(--color-text);
+}
+
+.exhibition-separator {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .press-quotes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-bio {
+    grid-template-columns: 160px 1fr;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Stack teaser vertically */
+  #about-teaser {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .about-teaser-image {
+    height: 50vh;
+    position: relative;
+  }
+
+  .about-teaser-content {
+    padding: 8% 6%;
+  }
+
+  /* Stack hero vertically */
+  .about-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .about-hero-image {
+    height: 50vh;
+    position: relative;
+  }
+
+  .about-hero-content {
+    padding: 4rem 6%;
+    justify-content: flex-start;
+  }
+
+  /* Bio: single column */
+  .about-bio {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 8vh 6%;
+  }
+
+  .about-bio-label {
+    position: static;
+  }
+
+  /* Awards: compress */
+  .about-awards {
+    padding: 8vh 6%;
+  }
+
+  .award-item {
+    grid-template-columns: 60px 1fr;
+    gap: 1.5rem;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .award-tag {
+    display: none;
+  }
+
+  /* Press: single column */
+  .about-press {
+    padding: 8vh 6%;
+  }
+
+  .press-logos {
+    gap: 2rem 3rem;
+  }
+
+  .press-quotes {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Exhibitions */
+  .about-exhibitions {
+    padding: 6vh 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .award-item {
+    grid-template-columns: 48px 1fr;
+    gap: 1rem;
+  }
+}
+
+/* ── Visibility safety net ───────────────────────────────────
+   GSAP uses inline styles; !important in CSS overrides them
+   only when GSAP fails to animate (ScrollTrigger stuck).
+   When GSAP works correctly, fromTo() sets inline opacity
+   at trigger-time and this acts as final-state confirmation.
+   ─────────────────────────────────────────────────────────── */
+.about-bio-text {
+  color: var(--color-text) !important;
+  opacity: 1 !important;
+}
+
+.award-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.award-year {
+  color: var(--color-text-muted) !important;
+}
+
+.award-name {
+  color: var(--color-text) !important;
+  display: block;
+}
+
+.award-project {
+  color: var(--color-text-muted) !important;
+}

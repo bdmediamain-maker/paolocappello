@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Paolo Cappello — Designer Industriale. Furniture, lighting and accessories design. Verona · Milano." />
+  <meta property="og:title" content="Paolo Cappello — Industrial Designer" />
+  <meta property="og:description" content="Furniture, lighting and accessories design. Verona · Milano." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/images/og-image.jpg" />
+  <meta property="og:url" content="/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/assets/images/og-image.jpg" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Paolo Cappello — Industrial Designer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css?v=9" />
+  <link rel="stylesheet" href="css/loader.css" />
+  <link rel="stylesheet" href="css/hero.css?v=9" />
+  <link rel="stylesheet" href="css/works.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/editorial.css?v=9" />
+</head>
+<body class="is-loading">
+
+  <!-- ── Custom cursor ───────────────────────────────────── -->
+  <div id="cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- ── Navbar ──────────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <a href="index.html" class="nav-logo-link">
+        <span class="nav-logo-first">Paolo</span>
+        <span class="nav-logo-last">Cappello</span>
+        <span class="nav-logo-design">design</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="works.html" class="nav-link" data-i18n="nav.works">Works</a></li>
+      <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+      <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contatti</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-socials" aria-label="Social media">
+        <a href="https://www.instagram.com/paoloandcappello/" class="nav-social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://facebook.com/paolocappellodesign" class="nav-social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://x.com/paolocappello" class="nav-social-link" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.912-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg>
+        </a>
+      </div>
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+        <span class="lang-option" data-lang="it">IT</span>
+        <span class="lang-separator" aria-hidden="true">/</span>
+        <span class="lang-option" data-lang="en">EN</span>
+      </button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Mobile Overlay ──────────────────────────────────── -->
+  <div class="nav-mobile-overlay" id="navMobileOverlay" aria-hidden="true">
+    <div class="nav-mobile-content">
+      <ul class="nav-mobile-links">
+        <li><a href="works.html" class="nav-mobile-link" data-i18n="nav.works">Works</a></li>
+        <li><a href="about.html" class="nav-mobile-link" data-i18n="nav.about">About</a></li>
+        <li><a href="contact.html" class="nav-mobile-link" data-i18n="nav.contact">Contatti</a></li>
+      </ul>
+      <div class="nav-mobile-lang">
+        <button class="lang-toggle-mobile" data-lang="it">IT</button>
+        <span aria-hidden="true">/</span>
+        <button class="lang-toggle-mobile" data-lang="en">EN</button>
+      </div>
+      <div class="nav-mobile-socials">
+        <a href="https://www.instagram.com/paoloandcappello/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://facebook.com/paolocappellodesign" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://x.com/paolocappello" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+      <div class="nav-mobile-footer">
+        <span data-i18n="nav.location">Verona · Milano</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Loader ──────────────────────────────────────────── -->
+  <div id="loader">
+    <canvas id="loader-canvas"></canvas>
+    <div id="loader-text">
+      <span class="loader-name">
+        <span class="loader-name-first">PAOLO</span>
+        <span class="loader-name-last">CAPPELLO</span>
+      </span>
+      <span class="loader-line"></span>
+    </div>
+  </div>
+
+  <!-- ── Hero ────────────────────────────────────────────── -->
+  <section id="hero">
+
+    <!-- Background slideshow -->
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image: url('assets/images/hero/hero-1.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-2.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-3.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-4.jpg')"></div>
+    </div>
+
+    <!-- Dark gradient overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Typography content — cinematic wordmark layout -->
+    <div class="hero-content">
+      <span class="hero-eyebrow" data-i18n="hero.eyebrow">Designer Industriale · 2007 →</span>
+      <h1 class="hero-title">
+        <span class="hero-title-line"><span class="hero-title-inner">Paolo</span></span>
+        <span class="hero-title-line hero-title-accent"><span class="hero-title-inner">Cappello</span></span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">Mobili, illuminazione e oggetti, progettati a Verona per il mondo.</p>
+      <a href="#editorial-stage" class="hero-cta">
+        <span class="hero-cta-arrow" aria-hidden="true"></span>
+        <span data-i18n="hero.cta">Esplora il lavoro</span>
+      </a>
+    </div>
+
+    <!-- Slide counter -->
+    <div class="hero-counter" aria-live="polite" aria-atomic="true">
+      <span class="hero-counter-current">01</span>
+      <span class="hero-counter-separator" aria-hidden="true"></span>
+      <span class="hero-counter-total">04</span>
+    </div>
+
+  </section>
+
+  <!-- ── Page Wrapper (subsequent sections) ──────────────── -->
+  <div class="page-wrapper" id="page-wrapper">
+
+    <!-- ── Editorial Stage (scroll-driven scenes) ─────────── -->
+    <section id="editorial-stage">
+
+      <div class="editorial-intro">
+        <span class="editorial-intro-eyebrow" data-i18n="editorial.eyebrow">Progetti selezionati · 2007 — 2024</span>
+        <h2 class="editorial-intro-title" data-i18n="editorial.intro_title">Sei progetti per raccontare una traiettoria.</h2>
+        <span class="editorial-intro-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="editorial-scenes" id="editorial-scenes">
+        <!-- editorial.js renders the featured project scenes here -->
+      </div>
+
+      <div class="editorial-closing">
+        <span class="editorial-closing-label" data-i18n="editorial.closing_label">L'archivio completo</span>
+        <span class="editorial-closing-count">49</span>
+        <p class="scene-tagline editorial-closing-tagline" data-i18n="editorial.closing_text">
+          Progetti realizzati in 17 anni di collaborazione con i brand più rilevanti del design italiano.
+        </p>
+        <a href="works.html" class="editorial-closing-cta" data-i18n="editorial.closing_cta">
+          <span>Scopri tutti i progetti</span>
+          <span class="scene-cta-arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+
+    </section><!-- /#editorial-stage -->
+
+
+    <!-- ── About Teaser ───────────────────────────────────── -->
+    <section id="about-teaser">
+      <div class="about-teaser-image">
+        <div class="about-teaser-img-inner"
+             style="background-image: url('assets/images/about/paolo-portrait.jpg')">
+        </div>
+      </div>
+      <div class="about-teaser-content">
+        <span class="section-eyebrow" data-i18n="about.eyebrow">Designer</span>
+        <h2 class="about-teaser-title" data-i18n="about.teaser_title">
+          Oggetti che raccontano storie
+        </h2>
+        <p class="about-teaser-text" data-i18n="about.teaser_text">
+          Paolo Cappello è un designer industriale con base a Verona e Milano.
+          I suoi progetti spaziano dal furniture all'illuminazione, dall'outdoor
+          agli accessori — sempre con una ricerca profonda sui materiali e
+          sull'esperienza dell'utente.
+        </p>
+        <a href="about.html" class="about-teaser-link" data-i18n="about.teaser_cta">
+          <span>Scopri di più</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="1.5"/>
+            <polyline points="12,5 19,12 12,19" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+  </div><!-- /.page-wrapper -->
+
+  <!-- ── Footer ──────────────────────────────────────────── -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <span class="footer-logo-first">Paolo</span>
+        <span class="footer-logo-last">Cappello</span>
+        <span class="footer-logo-design">design</span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="works.html" class="footer-nav-link" data-i18n="nav.works">Works</a>
+        <a href="about.html" class="footer-nav-link" data-i18n="nav.about">About</a>
+        <a href="contact.html" class="footer-nav-link" data-i18n="nav.contact">Contatti</a>
+      </nav>
+      <div class="footer-contact">
+        <a href="mailto:studio@paolocappello.com" class="footer-email">studio@paolocappello.com</a>
+        <a href="https://www.instagram.com/paoloandcappello/" target="_blank" rel="noopener noreferrer" class="footer-ig">@paoloandcappello</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-location" data-i18n="nav.location">Verona · Milano</span>
+      <span class="footer-rights">© <span id="footerYear"></span> Paolo Cappello. <span data-i18n="footer.rights">Tutti i diritti riservati.</span></span>
+      <span class="footer-credit" data-i18n="footer.design">Design &amp; Development</span>
+    </div>
+  </footer>
+
+  <!-- ────────────────────────────────────────────────────── -->
+  <!-- CDN dependencies — order matters                      -->
+  <!-- ────────────────────────────────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+  <!-- App scripts — each defines globals; main.js orchestrates via DOMContentLoaded -->
+  <script src="js/smooth-scroll.js?v=9"></script>
+  <script src="js/projects-data.js?v=9"></script>
+  <script src="js/main.js?v=9"></script>
+  <script src="js/loader.js?v=9"></script>
+  <script src="js/hero.js?v=9"></script>
+  <script src="js/editorial.js?v=9"></script>
+  <script src="js/works.js?v=9"></script>
+  <script src="js/about.js?v=9"></script>
+  <script src="js/nav.js?v=9"></script>
+  <script src="js/page-transition.js?v=9"></script>
+
+</body>
+</html>

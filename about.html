@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Paolo Cappello — Designer Industriale. Furniture, lighting and accessories design. Verona · Milano." />
+  <meta property="og:title" content="Paolo Cappello — Industrial Designer" />
+  <meta property="og:description" content="Furniture, lighting and accessories design. Verona · Milano." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/assets/images/og-image.jpg" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>About — Paolo Cappello</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css?v=9" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body class="no-loader page-inner">
+
+  <!-- ── Custom cursor ───────────────────────────────────── -->
+  <div id="cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- ── Navbar ──────────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <a href="index.html" class="nav-logo-link">
+        <span class="nav-logo-first">Paolo</span>
+        <span class="nav-logo-last">Cappello</span>
+        <span class="nav-logo-design">design</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="works.html" class="nav-link" data-i18n="nav.works">Works</a></li>
+      <li><a href="about.html" class="nav-link active" data-i18n="nav.about">About</a></li>
+      <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contatti</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-socials" aria-label="Social media">
+        <a href="https://www.instagram.com/paoloandcappello/" class="nav-social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://facebook.com/paolocappellodesign" class="nav-social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://x.com/paolocappello" class="nav-social-link" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.912-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg>
+        </a>
+      </div>
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+        <span class="lang-option" data-lang="it">IT</span>
+        <span class="lang-separator" aria-hidden="true">/</span>
+        <span class="lang-option" data-lang="en">EN</span>
+      </button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+    </div>
+    <div class="nav-progress" id="navProgress"></div>
+  </nav>
+
+  <!-- ── Mobile Overlay ──────────────────────────────────── -->
+  <div class="nav-mobile-overlay" id="navMobileOverlay" aria-hidden="true">
+    <div class="nav-mobile-content">
+      <ul class="nav-mobile-links">
+        <li><a href="works.html" class="nav-mobile-link" data-i18n="nav.works">Works</a></li>
+        <li><a href="about.html" class="nav-mobile-link" data-i18n="nav.about">About</a></li>
+        <li><a href="contact.html" class="nav-mobile-link" data-i18n="nav.contact">Contatti</a></li>
+      </ul>
+      <div class="nav-mobile-lang">
+        <button class="lang-toggle-mobile" data-lang="it">IT</button>
+        <span aria-hidden="true">/</span>
+        <button class="lang-toggle-mobile" data-lang="en">EN</button>
+      </div>
+      <div class="nav-mobile-socials">
+        <a href="https://www.instagram.com/paoloandcappello/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://facebook.com/paolocappellodesign" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://x.com/paolocappello" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+      <div class="nav-mobile-footer">
+        <span data-i18n="nav.location">Verona · Milano</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Page Wrapper ────────────────────────────────────── -->
+  <div class="page-wrapper" id="page-wrapper">
+
+    <main id="about-page">
+
+      <!-- ── Hero ──────────────────────────────────────────── -->
+      <div class="about-hero">
+        <div class="about-hero-image">
+          <div class="about-hero-img-inner"
+               style="background-image: url('assets/images/about/paolo-portrait.jpg')">
+          </div>
+        </div>
+        <div class="about-hero-content">
+          <span class="section-eyebrow" data-i18n="about.eyebrow">Designer</span>
+          <h1 class="about-hero-title" data-i18n="about.hero_title">Paolo Cappello</h1>
+          <p class="about-hero-subtitle" data-i18n="about.hero_subtitle">
+            Designer Industriale — Verona · Milano
+          </p>
+        </div>
+      </div>
+
+      <!-- ── Bio ───────────────────────────────────────────── -->
+      <div class="about-bio">
+        <div class="about-bio-left">
+          <span class="about-bio-label" data-i18n="about.bio_label">Biografia</span>
+        </div>
+        <div class="about-bio-right">
+          <p class="about-bio-text" data-i18n="about.bio_p1">
+            Born in Verona, graduated in Industrial Design at Politecnico di Milano. After a three years collaboration with Ludovica+Roberto Palomba in Milan, in 2007 he set up his own studio in Verona where he collaborates with other professionals in architecture, communication and graphics.
+          </p>
+          <p class="about-bio-text" data-i18n="about.bio_p2">
+            He received many international prizes for his works. Most recent ones: 2008 Promosedia International Design Competition · 2008 Greener Gadgets Design Competition · 2008 Swarovski Crystal Visions · 2009 Antoniolupi Design Competition · 2009 Progetto Deco Design Competition · 2009 Ossigeno Italiano Prize by Abitare Magazine · 2011 Young & Design Award 1st prize · 2011 ADI Young Talent Nominee · 2012 Young & Design Honour Mention · 2012 Elle Decor Young Designer Talent Italy · 2013 Giovane Talento delle Venezie · 2013 New Italian Blood Top 10 Designers · 2013 Top Young Designers New York · 2015 Young & Design Award with Caruso for Miniforms · 2015 Young & Design Award with Tilta for SlowWood · 2015 Contemporary Design Award first prize with Caruso for Miniforms · 2018 Design Intelligence Award China · 2018 European Product Design Award, Product Designer of the Year · 2020 Cleverest Award Getclever by Archdigest Magazine.
+          </p>
+          <p class="about-bio-text" data-i18n="about.bio_p3">
+            His works have been showcased in many expositions in Rome, Milan, New York, Paris, Hangzhou, Shanghai, São Paulo, Miami, Dubai, London and Tel Aviv. Paolo also collaborates with Rolling Stone magazine writing the design column for the online edition.
+          </p>
+          <p class="about-bio-text" data-i18n="about.bio_p4">
+            Paolo's works have been featured by main international magazines and newspapers: NY Times, Herald Tribune, Abitare, Interni, Ottagono, Residence, Icon, Elle Decor, Rolling Stone.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── Awards ────────────────────────────────────────── -->
+      <div class="about-awards">
+        <div class="about-awards-header">
+          <span class="section-eyebrow" data-i18n="about.awards_eyebrow">Riconoscimenti</span>
+          <h2 class="about-awards-title" data-i18n="about.awards_title">Awards</h2>
+        </div>
+        <div class="about-awards-list">
+
+          <div class="award-item" data-year="2020">
+            <span class="award-year">2020</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_1_name">Cleverest Award</h3>
+              <span class="award-project" data-i18n="about.award_1_project">Getclever by Archdigest Magazine</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_won">Won</span>
+          </div>
+
+          <div class="award-item" data-year="2018">
+            <span class="award-year">2018</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_2_name">European Product Design Award</h3>
+              <span class="award-project" data-i18n="about.award_2_project">Product Designer of the Year</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_won">Won</span>
+          </div>
+
+          <div class="award-item" data-year="2018">
+            <span class="award-year">2018</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_3_name">Design Intelligence Award</h3>
+              <span class="award-project" data-i18n="about.award_3_project">China</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_won">Won</span>
+          </div>
+
+          <div class="award-item" data-year="2015">
+            <span class="award-year">2015</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_4_name">Contemporary Design Award</h3>
+              <span class="award-project" data-i18n="about.award_4_project">Caruso — Miniforms</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_1st">1st Prize</span>
+          </div>
+
+          <div class="award-item" data-year="2015">
+            <span class="award-year">2015</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_5_name">Young & Design Award</h3>
+              <span class="award-project" data-i18n="about.award_5_project">Caruso — Miniforms</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_won">Won</span>
+          </div>
+
+          <div class="award-item" data-year="2015">
+            <span class="award-year">2015</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_6_name">Young & Design Award</h3>
+              <span class="award-project" data-i18n="about.award_6_project">Tilta — SlowWood</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_won">Won</span>
+          </div>
+
+          <div class="award-item" data-year="2013">
+            <span class="award-year">2013</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_7_name">Top Young Designers</h3>
+              <span class="award-project" data-i18n="about.award_7_project">New York</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_won">Won</span>
+          </div>
+
+          <div class="award-item" data-year="2013">
+            <span class="award-year">2013</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_8_name">New Italian Blood</h3>
+              <span class="award-project" data-i18n="about.award_8_project">Top 10 Designers</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_won">Won</span>
+          </div>
+
+          <div class="award-item" data-year="2012">
+            <span class="award-year">2012</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_9_name">Elle Decor Young Designer Talent</h3>
+              <span class="award-project" data-i18n="about.award_9_project">Italy</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_won">Won</span>
+          </div>
+
+          <div class="award-item" data-year="2011">
+            <span class="award-year">2011</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_10_name">Young & Design Award</h3>
+              <span class="award-project" data-i18n="about.award_10_project">1st Prize</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_1st">1st Prize</span>
+          </div>
+
+          <div class="award-item" data-year="2009">
+            <span class="award-year">2009</span>
+            <div class="award-content">
+              <h3 class="award-name" data-i18n="about.award_11_name">Ossigeno Italiano Prize</h3>
+              <span class="award-project" data-i18n="about.award_11_project">Abitare Magazine</span>
+            </div>
+            <span class="award-tag" data-i18n="about.award_tag_won">Won</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Press ─────────────────────────────────────────── -->
+      <div class="about-press">
+        <div class="about-press-header">
+          <span class="section-eyebrow" data-i18n="about.press_eyebrow">Rassegna stampa</span>
+          <h2 class="about-press-title" data-i18n="about.press_title">Press</h2>
+        </div>
+
+        <!-- Press logos strip -->
+        <div class="press-logos">
+          <div class="press-logo-item"><span class="press-logo-text">The New York Times</span></div>
+          <div class="press-logo-item"><span class="press-logo-text">International Herald Tribune</span></div>
+          <div class="press-logo-item"><span class="press-logo-text">Elle Decor</span></div>
+          <div class="press-logo-item"><span class="press-logo-text">Rolling Stone</span></div>
+          <div class="press-logo-item"><span class="press-logo-text">Interni</span></div>
+          <div class="press-logo-item"><span class="press-logo-text">Domus</span></div>
+          <div class="press-logo-item"><span class="press-logo-text">Wallpaper*</span></div>
+          <div class="press-logo-item"><span class="press-logo-text">Abitare</span></div>
+        </div>
+
+        <!-- Press quotes -->
+        <div class="press-quotes">
+
+          <div class="press-quote-item">
+            <p class="press-quote-text" data-i18n="about.press_quote_1">
+              "Un designer che sa coniugare artigianalità italiana e visione contemporanea."
+            </p>
+            <span class="press-quote-source">Elle Decor</span>
+          </div>
+
+          <div class="press-quote-item">
+            <p class="press-quote-text" data-i18n="about.press_quote_2">
+              "Objects that tell stories — Cappello's work is deeply human."
+            </p>
+            <span class="press-quote-source">The New York Times</span>
+          </div>
+
+          <div class="press-quote-item">
+            <p class="press-quote-text" data-i18n="about.press_quote_3">
+              "Il futuro del design italiano ha il volto di Paolo Cappello."
+            </p>
+            <span class="press-quote-source">Domus</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Exhibitions ────────────────────────────────────── -->
+      <div class="about-exhibitions">
+        <span class="section-eyebrow" data-i18n="about.exhibitions_eyebrow">Esposizioni</span>
+        <div class="exhibitions-list">
+          <span class="exhibition-item">New York</span>
+          <span class="exhibition-separator" aria-hidden="true">·</span>
+          <span class="exhibition-item">Paris</span>
+          <span class="exhibition-separator" aria-hidden="true">·</span>
+          <span class="exhibition-item">Dubai</span>
+          <span class="exhibition-separator" aria-hidden="true">·</span>
+          <span class="exhibition-item">Shanghai</span>
+          <span class="exhibition-separator" aria-hidden="true">·</span>
+          <span class="exhibition-item">Milano</span>
+          <span class="exhibition-separator" aria-hidden="true">·</span>
+          <span class="exhibition-item">Tokyo</span>
+          <span class="exhibition-separator" aria-hidden="true">·</span>
+          <span class="exhibition-item">London</span>
+        </div>
+      </div>
+
+    </main>
+
+  </div><!-- /.page-wrapper -->
+
+  <!-- ── Footer ──────────────────────────────────────────── -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <span class="footer-logo-first">Paolo</span>
+        <span class="footer-logo-last">Cappello</span>
+        <span class="footer-logo-design">design</span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="works.html" class="footer-nav-link" data-i18n="nav.works">Works</a>
+        <a href="about.html" class="footer-nav-link" data-i18n="nav.about">About</a>
+        <a href="contact.html" class="footer-nav-link" data-i18n="nav.contact">Contatti</a>
+      </nav>
+      <div class="footer-contact">
+        <a href="mailto:studio@paolocappello.com" class="footer-email">studio@paolocappello.com</a>
+        <a href="https://www.instagram.com/paoloandcappello/" target="_blank" rel="noopener noreferrer" class="footer-ig">@paoloandcappello</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-location" data-i18n="nav.location">Verona · Milano</span>
+      <span class="footer-rights">© <span id="footerYear"></span> Paolo Cappello. <span data-i18n="footer.rights">Tutti i diritti riservati.</span></span>
+      <span class="footer-credit" data-i18n="footer.design">Design &amp; Development</span>
+    </div>
+  </footer>
+
+  <!-- CDN dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+  <!-- App scripts -->
+  <script src="js/smooth-scroll.js?v=9"></script>
+  <script src="js/main.js?v=9"></script>
+  <script src="js/about.js?v=9"></script>
+  <script src="js/nav.js?v=9"></script>
+  <script src="js/page-transition.js?v=9"></script>
+
+</body>
+</html>

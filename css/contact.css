@@ -1,0 +1,220 @@
+/* ============================================================
+   CONTACT.CSS — Contact page styles
+   Paolo Cappello Portfolio
+   ============================================================ */
+
+/* ── Contact Page Layout ────────────────────────────────── */
+#contact-page {
+  padding-top: calc(var(--nav-height) + 8vh);
+}
+
+/* ── Contact Hero ───────────────────────────────────────── */
+.contact-hero {
+  padding: 4vh 8% 8vh;
+  border-bottom: 1px solid rgba(245, 242, 238, 0.08);
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--color-text);
+  max-width: 18ch;
+  margin-top: 1.5rem;
+}
+
+/* ── Contact Body ───────────────────────────────────────── */
+.contact-body {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 8rem;
+  padding: 8vh 8%;
+}
+
+/* ── Contact Info ───────────────────────────────────────── */
+.contact-info-item {
+  padding-block: 2rem;
+  border-top: 1px solid rgba(245, 242, 238, 0.08);
+}
+
+.contact-info-item:last-child {
+  border-bottom: 1px solid rgba(245, 242, 238, 0.08);
+}
+
+.contact-info-label {
+  font-family: var(--font-body);
+  font-size: 0.5625rem;
+  letter-spacing: 0.4em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.contact-info-value {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  font-weight: 300;
+  color: var(--color-text);
+}
+
+.contact-info-value a {
+  transition: color var(--transition-fast);
+}
+
+.contact-info-value a:hover {
+  color: var(--color-accent);
+}
+
+/* ── Contact Form ───────────────────────────────────────── */
+.contact-form {
+  width: 100%;
+  max-width: 560px;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: clamp(2rem, 4vh, 3rem);
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.5625rem;
+  font-weight: 300;
+  letter-spacing: 0.4em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  transition: color var(--transition-fast);
+}
+
+.form-group:focus-within .form-label {
+  color: var(--color-accent);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(245, 242, 238, 0.15);
+  padding-block: 0.5rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 300;
+  color: var(--color-text);
+  transition: border-color var(--transition-fast);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-bottom-color: var(--color-accent);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: transparent;
+}
+
+.form-textarea {
+  resize: none;
+  height: 120px;
+  display: block;
+}
+
+/* Error state */
+.form-group.has-error .form-label {
+  color: #e05c5c;
+}
+
+.form-group.has-error .form-input,
+.form-group.has-error .form-textarea {
+  border-bottom-color: #e05c5c;
+}
+
+/* ── Submit Button ──────────────────────────────────────── */
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.form-submit-text {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  transition: color var(--transition-fast);
+}
+
+.form-submit-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 242, 238, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.form-submit-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-text);
+  transition: stroke var(--transition-fast);
+}
+
+.form-submit:hover .form-submit-text {
+  color: var(--color-accent);
+}
+
+.form-submit:hover .form-submit-icon {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.form-submit:hover .form-submit-icon svg {
+  stroke: var(--color-bg);
+}
+
+/* ── Success state ──────────────────────────────────────── */
+.form-success {
+  display: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  font-weight: 300;
+  color: var(--color-accent);
+  margin-top: 2rem;
+}
+
+.form-success.visible {
+  display: block;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .contact-body {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    padding: 6vh 6%;
+  }
+
+  .contact-hero {
+    padding: 4vh 6% 6vh;
+  }
+}
